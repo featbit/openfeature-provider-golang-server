@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.2.0 - 2026-11-30
+
+### Changes
+
+- Upgrade FeatBit Go SDK from v2.1.1 to v2.2.0, enabling six semantic-version targeting operators for feature flags and segments.
+- Inherit the SDK's fix for segment membership conditions with explicit operators.
+
+### Compatibility
+
+- Require Go 1.26 or later, FeatBit Go SDK v2.2.0, and OpenFeature Go SDK v1.19.0.
+- The provider's public API and `/v2` module path are unchanged.
+
 ## v2.1.2 - 2026-11-10
 
 ### Changes

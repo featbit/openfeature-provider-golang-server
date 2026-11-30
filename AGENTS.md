@@ -13,7 +13,7 @@
 | Component | Version / path |
 | --- | --- |
 | Go | Minimum `1.26.0`; use the latest patch in CI |
-| FeatBit SDK | [`github.com/featbit/featbit-go-sdk/v2`](https://pkg.go.dev/github.com/featbit/featbit-go-sdk/v2@v2.1.1) `v2.1.1` |
+| FeatBit SDK | [`github.com/featbit/featbit-go-sdk/v2`](https://pkg.go.dev/github.com/featbit/featbit-go-sdk/v2@v2.2.0) `v2.2.0` |
 | OpenFeature SDK | [`github.com/open-feature/go-sdk`](https://github.com/open-feature/go-sdk/blob/v1.19.0/go.mod) `v1.19.0` |
 | Provider module | `github.com/featbit/openfeature-provider-golang-server/v2` |
 | Provider package | `featbit` at the repository root |
@@ -66,7 +66,7 @@
 - Preserve the caller's default value on every evaluation error and populate the OpenFeature resolution error.
 - Map FeatBit not-ready, missing-flag, and wrong-type results to `PROVIDER_NOT_READY`, `FLAG_NOT_FOUND`, and `TYPE_MISMATCH`; use `GENERAL` for unclassified failures.
 - Inspect both the SDK error and evaluation detail; a fallback value alone does not indicate success.
-- FeatBit SDK v2.1.1 exposes `DataUpdateStatusProvider` state snapshots and waits but no status listener; use its status API for initialization and runtime status mapping; do not close the status provider directly, because `FBClient.Close()` closes it.
+- FeatBit SDK v2.2.0 exposes `DataUpdateStatusProvider` state snapshots and waits but no status listener; use its status API for initialization and runtime status mapping; do not close the status provider directly, because `FBClient.Close()` closes it.
 - Map known success reasons explicitly; use `UNKNOWN` when the SDK provides insufficient detail.
 - Populate `Variant` only from an actual variation identifier, never from the evaluated value.
 - Validate raw boolean and integer variations; avoid the SDK's numeric-to-boolean coercion and float-to-int truncation.
@@ -91,7 +91,7 @@
 - The provider uses the `/v2` module and import paths. A future major version 3 must use `/v3`.
 - Record user-visible changes and dependency compatibility in `CHANGELOG.md` and GitHub release notes.
 - Release a tested commit with an immutable root tag such as `v2.1.0` and a matching GitHub Release; never move a published tag.
-- Distribute through Go Modules: `go get github.com/featbit/openfeature-provider-golang-server/v2@v2.1.2`.
+- Distribute through Go Modules: `go get github.com/featbit/openfeature-provider-golang-server/v2@v2.2.0`.
 - Follow the [Go module publishing workflow](https://go.dev/doc/modules/publishing); verify proxy resolution and documentation on pkg.go.dev after tagging.
 - Include a license, package documentation, and a working quick-start example before the first release.
 - Submit the released provider to the OpenFeature ecosystem listing; keep this repository as the canonical distribution source.
